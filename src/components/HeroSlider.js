@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const shirts = [
-  "/jackets/img 1.jpeg",
-  "/jackets/img 2.jpeg",
-  "/jackets/img 3.jpeg",
-  "/jackets/img 4.png",
-  "/jackets/img 5.jpeg",
-  "/jackets/img 6.png",
-  "/jackets/img 7.jpeg",
-  "/jackets/img 8.png",
+  "/jackets/img 9.png",
+  "/jackets/img 10.png",
+  "/jackets/img 11.png",
+  "/jackets/img 12.png",
+  "/jackets/img 13.png",
+  "/jackets/img 14.png",
+  "/jackets/img 15.png",
+  "/jackets/img 16.png",
 ];
 const N = shirts.length;
 
@@ -21,8 +21,8 @@ function mod(n, m) {
 
 const SLOT_CONFIG = {
   0: { x: 0,   scale: 1,    rotate: 0, blur: 0,   opacity: 1,    z: 10 },
-  1: { x: 280, scale: 0.74, rotate: 3, blur: 1.5, opacity: 0.65, z: 5  },
-  2: { x: 500, scale: 0.54, rotate: 5, blur: 4,   opacity: 0.35, z: 2  },
+  1: { x: 330, scale: 0.78, rotate: 3, blur: 1.5, opacity: 0.65, z: 5  },
+  2: { x: 580, scale: 0.58, rotate: 5, blur: 4,   opacity: 0.35, z: 2  },
 };
 
 function getSlotStyle(slot) {
@@ -54,12 +54,12 @@ export default function HeroSlider() {
     return () => clearInterval(id);
   }, [mounted]);
 
-  if (!mounted) return <div style={{ height: "380px" }} />;
+  if (!mounted) return <div style={{ height: "460px" }} />;
 
   return (
     <div
-      className="relative z-10 w-full max-w-7xl mx-auto mb-14"
-      style={{ height: "380px" }}
+      className="relative z-10 w-full max-w-[1440px] mx-auto mb-8"
+      style={{ height: "460px" }}
     >
       {shirts.map((src, i) => {
         let slot = i - current;
@@ -75,7 +75,7 @@ export default function HeroSlider() {
             className="absolute bottom-0 select-none"
             style={{
               left: "50%",
-              width: "260px",
+              width: "380px",
               transformOrigin: "bottom center",
               pointerEvents: slot === 0 ? "auto" : "none",
               transition:
@@ -88,8 +88,8 @@ export default function HeroSlider() {
             <Image
               src={src}
               alt={`Item ${i + 1}`}
-              width={260}
-              height={350}
+              width={420}
+              height={460}
               style={{ width: "100%", height: "auto" }}
               className={`object-contain ${slot === 0 ? "drop-shadow-2xl shirt-center" : ""}`}
               priority={slot === 0}
