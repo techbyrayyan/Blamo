@@ -78,7 +78,7 @@ function SpotlightCard({ item }) {
 
         {/* Top Title & Price Overlay */}
         <div className="absolute top-8 sm:top-10 inset-x-4 text-center z-10 pointer-events-none">
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight uppercase drop-shadow-sm">
+          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight uppercase drop-shadow-sm">
             {item.title}
           </h3>
           <div className="flex items-center justify-center gap-2 mt-1.5 text-sm sm:text-base font-semibold drop-shadow-sm">
@@ -107,7 +107,7 @@ export default function SpotlightSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start flex flex-col justify-center items-start pt-2 lg:pt-12 pb-6 space-y-6">
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-[-0.03em] text-[#000000] uppercase leading-[1.08]">
+            <h2 className="font-heading text-4xl sm:text-5xl lg:text-[54px] font-black tracking-[-0.03em] text-[#781e2d] uppercase leading-[1.08]">
               Elevate your everyday layering with a jacket
             </h2>
             <p className="text-sm sm:text-base text-[#666666] leading-relaxed max-w-[440px]">

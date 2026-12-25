@@ -36,7 +36,7 @@ export default function CollectionCards() {
           <p className="text-[11px] tracking-[0.35em] uppercase text-[#888888] mb-2 font-medium">
             The Collection
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#111111] tracking-tight">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#781e2d] tracking-tight">
             Jackets
           </h2>
         </div>

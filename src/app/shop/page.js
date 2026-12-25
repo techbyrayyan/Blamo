@@ -14,7 +14,7 @@ export default function ShopPage() {
         <p className="text-xs tracking-[0.3em] uppercase text-[#888888] mb-3 font-medium">
           Our Collection
         </p>
-        <h1 className="text-4xl md:text-5xl font-bold text-[#111111] tracking-tight">
+        <h1 className="font-heading text-4xl md:text-5xl font-bold text-[#781e2d] tracking-tight">
           Shop Jackets
         </h1>
         <p className="mt-4 text-[#888888] max-w-md mx-auto text-sm leading-relaxed">

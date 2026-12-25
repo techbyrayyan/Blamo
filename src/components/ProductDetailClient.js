@@ -140,7 +140,7 @@ export default function ProductDetailClient({ product }) {
 
             {/* Title & Price */}
             <div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111111] uppercase leading-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl font-black tracking-tight text-[#781e2d] uppercase leading-tight">
                 {product.name}
               </h1>
               <p className="mt-1.5 text-sm text-neutral-500 font-medium">
@@ -304,7 +304,7 @@ export default function ProductDetailClient({ product }) {
 
             {/* Product Details & Specifications */}
             <div className="pt-4 border-t border-neutral-200 space-y-4">
-              <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-[#111111]">
+              <h2 className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-[#781e2d]">
                 Product Specifications
               </h2>
               <dl className="divide-y divide-neutral-100 text-xs">

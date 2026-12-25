@@ -1,10 +1,17 @@
-import { Geist } from "next/font/google";
+import { Geist, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import PageTransition from "@/components/PageTransition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-bodoni-moda",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
@@ -14,10 +21,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${bodoniModa.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col bg-white text-[#111111]">
+        <PageTransition />
         <Navbar />
-        <main className="flex-1 pt-[68px]">{children}</main>
+        <main className="flex-1 pt-[72px]">{children}</main>
       </body>
     </html>
   );
