@@ -6,14 +6,11 @@ if (!cached) {
   cached = global.mongoose = { conn: null, promise: null };
 }
 
-export async function connectDB() {
-  const MONGODB_URI = process.env.MONGODB_URI;
+const DEFAULT_MONGODB_URI =
+  "mongodb+srv://techbyrayyan_db_user:NdjKKZajplYgM1Dq@blankslate.lxo1k6t.mongodb.net/blamo";
 
-  if (!MONGODB_URI) {
-    throw new Error(
-      "Please define the MONGODB_URI environment variable inside .env"
-    );
-  }
+export async function connectDB() {
+  const MONGODB_URI = process.env.MONGODB_URI || DEFAULT_MONGODB_URI;
 
   if (cached.conn) {
     return cached.conn;
