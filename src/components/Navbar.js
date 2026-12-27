@@ -8,6 +8,7 @@ import { useCart } from "@/context/CartContext";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 function ShoppingBagIcon({ className = "w-6 h-6" }) {

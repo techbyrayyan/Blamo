@@ -18,6 +18,11 @@ const bodoniModa = Bodoni_Moda({
 export const metadata = {
   title: "Blamo — Premium Formal Wear",
   description: "Discover premium formal shirts and fashion at Blamo.",
+  icons: {
+    icon: "/fav.png",
+    shortcut: "/fav.png",
+    apple: "/fav.png",
+  },
 };
 
 export default function RootLayout({ children }) {
