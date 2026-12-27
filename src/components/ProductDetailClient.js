@@ -6,11 +6,17 @@ import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const SIZE_GUIDE = [
-  { size: "S", chest: '42"', length: '24.5"', sleeve: '24"' },
-  { size: "M", chest: '44"', length: '25.5"', sleeve: '24.5"' },
-  { size: "L", chest: '46"', length: '26.5"', sleeve: '25"' },
-  { size: "XL", chest: '48"', length: '27.5"', sleeve: '25.5"' },
-  { size: "XXL", chest: '50"', length: '28.5"', sleeve: '26"' },
+  { size: "Small", length: "26.5", shoulders: "18", chest: "21.5", sleeves: "24.5" },
+  { size: "Medium", length: "27.0", shoulders: "19", chest: "22.5", sleeves: "25.5" },
+  { size: "Large", length: "27.5", shoulders: "19.5", chest: "23.5", sleeves: "25.7" },
+  { size: "X-Large", length: "28.0", shoulders: "20.5", chest: "24.5", sleeves: "26.0" },
+];
+
+const HOW_TO_MEASURE = [
+  { label: "Length", desc: "From highest point of shoulder to bottom hem." },
+  { label: "Shoulders", desc: "From shoulder edge to shoulder edge." },
+  { label: "Chest", desc: "Across the fullest part of the chest (pit to pit)." },
+  { label: "Sleeves", desc: "From shoulder seam to end of cuff." },
 ];
 
 export default function ProductDetailClient({ product }) {
@@ -140,7 +146,7 @@ export default function ProductDetailClient({ product }) {
 
             {/* Title & Price */}
             <div>
-              <h1 className="font-heading text-3xl sm:text-4xl font-black tracking-tight text-[#781e2d] uppercase leading-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[0.02em] text-[#781e2d] uppercase leading-tight">
                 {product.name}
               </h1>
               <p className="mt-1.5 text-sm text-neutral-500 font-medium">
@@ -154,8 +160,10 @@ export default function ProductDetailClient({ product }) {
                 <span className="text-base text-neutral-400 line-through">
                   {product.originalPrice}
                 </span>
-                <span className="px-2.5 py-1 rounded bg-[#430000] text-white text-[10px] font-bold tracking-widest uppercase">
-                  {product.discount}
+                <span className="inline-flex items-baseline gap-1 px-3 py-1 rounded bg-[#781e2d] text-white text-xs font-bold tracking-wider uppercase shadow-xs">
+                  <span>FLAT</span>
+                  <span className="text-base sm:text-lg font-black leading-none">27%</span>
+                  <span>OFF</span>
                 </span>
               </div>
             </div>
@@ -204,7 +212,7 @@ export default function ProductDetailClient({ product }) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-4 gap-2.5">
                 {product.sizes.map((size) => {
                   const active = selectedSize === size;
                   return (
@@ -214,8 +222,8 @@ export default function ProductDetailClient({ product }) {
                       onClick={() => setSelectedSize(size)}
                       className={`py-3 text-xs font-bold uppercase tracking-widest border rounded-lg transition-all duration-200 cursor-pointer ${
                         active
-                          ? "bg-[#111111] text-white border-[#111111] shadow-sm"
-                          : "bg-white text-[#111111] border-neutral-300 hover:border-[#111111]"
+                          ? "bg-[#2B050A] text-white border-[#2B050A] shadow-sm"
+                          : "bg-white text-[#2B050A] border-neutral-300 hover:border-[#2B050A]"
                       }`}
                     >
                       {size}
@@ -225,30 +233,58 @@ export default function ProductDetailClient({ product }) {
               </div>
 
               {showSizeGuide && (
-                <div className="mt-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4 overflow-x-auto">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#111111] mb-2">
-                    Jacket Measurements (Inches)
-                  </p>
-                  <table className="w-full text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-neutral-200 text-neutral-500">
-                        <th className="py-1.5 font-semibold">Size</th>
-                        <th className="py-1.5 font-semibold">Chest</th>
-                        <th className="py-1.5 font-semibold">Length</th>
-                        <th className="py-1.5 font-semibold">Sleeve</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-200/60">
-                      {SIZE_GUIDE.map((row) => (
-                        <tr key={row.size}>
-                          <td className="py-1.5 font-bold">{row.size}</td>
-                          <td className="py-1.5 text-neutral-600">{row.chest}</td>
-                          <td className="py-1.5 text-neutral-600">{row.length}</td>
-                          <td className="py-1.5 text-neutral-600">{row.sleeve}</td>
+                <div className="mt-4 rounded-xl border border-[#2B050A]/20 bg-[#FAF6F2] p-4 space-y-4 overflow-x-auto">
+                  <div className="text-center">
+                    <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#2B050A]">
+                      Size Chart — Jacket
+                    </p>
+                  </div>
+
+                  <div className="overflow-hidden rounded-lg border border-[#2B050A]/20 bg-white">
+                    <table className="w-full text-xs text-center">
+                      <thead>
+                        <tr className="bg-[#4E1018] text-white">
+                          <th className="py-2.5 px-2 font-semibold">Size</th>
+                          <th className="py-2.5 px-2 font-semibold">
+                            Length <span className="block text-[10px] font-normal opacity-80">(in)</span>
+                          </th>
+                          <th className="py-2.5 px-2 font-semibold">
+                            Shoulders <span className="block text-[10px] font-normal opacity-80">(in)</span>
+                          </th>
+                          <th className="py-2.5 px-2 font-semibold">
+                            Chest <span className="block text-[10px] font-normal opacity-80">(in)</span>
+                          </th>
+                          <th className="py-2.5 px-2 font-semibold">
+                            Sleeves <span className="block text-[10px] font-normal opacity-80">(in)</span>
+                          </th>
                         </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#2B050A]/10 text-[#2B050A]">
+                        {SIZE_GUIDE.map((row) => (
+                          <tr key={row.size} className="hover:bg-[#FAF6F2]/70">
+                            <td className="py-2 px-2 font-bold">{row.size}</td>
+                            <td className="py-2 px-2">{row.length}</td>
+                            <td className="py-2 px-2">{row.shoulders}</td>
+                            <td className="py-2 px-2">{row.chest}</td>
+                            <td className="py-2 px-2">{row.sleeves}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="pt-1 space-y-2">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#4E1018] text-white text-[10px] font-bold uppercase tracking-[0.2em]">
+                      How To Measure
+                    </span>
+                    <ul className="space-y-1 text-[11px] text-[#2B050A]/85">
+                      {HOW_TO_MEASURE.map((item) => (
+                        <li key={item.label}>
+                          <strong className="font-bold text-[#2B050A]">{item.label}</strong> – {item.desc}
+                        </li>
                       ))}
-                    </tbody>
-                  </table>
+                    </ul>
+                  </div>
                 </div>
               )}
             </div>

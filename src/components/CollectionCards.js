@@ -3,27 +3,27 @@ import Image from "next/image";
 const jacketCards = [
   {
     id: 1,
-    title: "Classic Jacket 01",
-    frontImg: "/jackets/img 1.jpeg",
-    hoverImg: "/jackets/img 2.jpeg",
+    title: "Oxblood - Faux Leather Jacket",
+    frontImg: "/jackets/oxblood 2-nobg.png",
+    hoverImg: "/jackets/oxblood 1-nobg.png",
   },
   {
     id: 2,
-    title: "Classic Jacket 02",
-    frontImg: "/jackets/img 3.jpeg",
-    hoverImg: "/jackets/img 4.png",
+    title: "Noir Matt - Faux Leather Jacket",
+    frontImg: "/jackets/noir 1-nobg.png",
+    hoverImg: "/jackets/noir 4-nobg.png",
   },
   {
     id: 3,
-    title: "Classic Jacket 03",
-    frontImg: "/jackets/img 5.jpeg",
-    hoverImg: "/jackets/img 6.png",
+    title: "Bruno Matt - Faux Leather Jacket",
+    frontImg: "/jackets/bruno 1-nobg.png",
+    hoverImg: "/jackets/bruno 2-nobg.png",
   },
   {
     id: 4,
-    title: "Classic Jacket 04",
-    frontImg: "/jackets/img 7.jpeg",
-    hoverImg: "/jackets/img 8.png",
+    title: "Ivory - Faux Leather Jacket",
+    frontImg: "/jackets/ivory 4-nobg.png",
+    hoverImg: "/jackets/ivory 2-nobg.png",
   },
 ];
 

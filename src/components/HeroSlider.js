@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const shirts = [
-  "/jackets/img 9.png",
-  "/jackets/img 10.png",
-  "/jackets/img 11.png",
-  "/jackets/img 12.png",
-  "/jackets/img 13.png",
-  "/jackets/img 14.png",
-  "/jackets/img 15.png",
-  "/jackets/img 16.png",
+  "/jackets/oxblood 2-nobg.png",
+  "/jackets/oxblood 1-nobg.png",
+  "/jackets/noir 1-nobg.png",
+  "/jackets/noir 4-nobg.png",
+  "/jackets/bruno 1-nobg.png",
+  "/jackets/bruno 2-nobg.png",
+  "/jackets/ivory 4-nobg.png",
+  "/jackets/ivory 2-nobg.png",
 ];
 const N = shirts.length;
 

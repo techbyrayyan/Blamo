@@ -7,31 +7,31 @@ import { useEffect, useRef, useState } from "react";
 const spotlightJackets = [
   {
     id: 1,
-    title: "OXBLOOD LEATHER JACKET",
-    price: "Rs. 24,900",
-    originalPrice: "Rs. 28,500",
-    image: "/jackets/img 1.jpeg",
+    title: "OXBLOOD - FAUX LEATHER JACKET",
+    price: "Rs. 6,000",
+    originalPrice: "Rs. 8,250",
+    image: "/jackets/oxblood 2-nobg.png",
   },
   {
     id: 2,
-    title: "OBSIDIAN LEATHER JACKET",
-    price: "Rs. 22,500",
-    originalPrice: "Rs. 26,000",
-    image: "/jackets/img 3.jpeg",
+    title: "NOIR MATT - FAUX LEATHER JACKET",
+    price: "Rs. 6,000",
+    originalPrice: "Rs. 8,250",
+    image: "/jackets/noir 1-nobg.png",
   },
   {
     id: 3,
-    title: "ESPRESSO LEATHER JACKET",
-    price: "Rs. 25,900",
-    originalPrice: "Rs. 29,000",
-    image: "/jackets/img 5.jpeg",
+    title: "BRUNO MATT - FAUX LEATHER JACKET",
+    price: "Rs. 6,000",
+    originalPrice: "Rs. 8,250",
+    image: "/jackets/bruno 1-nobg.png",
   },
   {
     id: 4,
-    title: "IVORY LEATHER JACKET",
-    price: "Rs. 23,900",
-    originalPrice: "Rs. 27,500",
-    image: "/jackets/img 7.jpeg",
+    title: "IVORY - FAUX LEATHER JACKET",
+    price: "Rs. 6,000",
+    originalPrice: "Rs. 8,250",
+    image: "/jackets/ivory 4-nobg.png",
   },
 ];
 
@@ -78,13 +78,18 @@ function SpotlightCard({ item }) {
 
         {/* Top Title & Price Overlay */}
         <div className="absolute top-8 sm:top-10 inset-x-4 text-center z-10 pointer-events-none">
-          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight uppercase drop-shadow-sm">
+          <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white tracking-[0.04em] uppercase drop-shadow-sm">
             {item.title}
           </h3>
-          <div className="flex items-center justify-center gap-2 mt-1.5 text-sm sm:text-base font-semibold drop-shadow-sm">
+          <div className="flex items-center justify-center flex-wrap gap-2.5 mt-2 text-sm sm:text-base font-semibold drop-shadow-sm">
             <span className="text-white">{item.price}</span>
-            <span className="text-white/60 line-through text-xs sm:text-sm font-normal">
+            <span className="text-white/65 line-through text-xs sm:text-sm font-normal">
               {item.originalPrice}
+            </span>
+            <span className="inline-flex items-baseline gap-1 px-2.5 py-0.5 rounded bg-[#781e2d] text-white font-bold uppercase tracking-wider text-[10px] sm:text-xs shadow-md">
+              <span>FLAT</span>
+              <span className="text-sm sm:text-base font-black leading-none">27%</span>
+              <span>OFF</span>
             </span>
           </div>
         </div>
