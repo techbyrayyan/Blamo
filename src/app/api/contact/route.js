@@ -62,7 +62,10 @@ export async function POST(request) {
   } catch (error) {
     console.error("Contact POST error:", error);
     return NextResponse.json(
-      { error: "Failed to save contact submission. Please try again." },
+      {
+        error:
+          error?.message || "Failed to save contact submission. Please try again.",
+      },
       { status: 500 }
     );
   }
