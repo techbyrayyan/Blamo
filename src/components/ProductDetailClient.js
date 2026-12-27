@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useCart } from "@/context/CartContext";
 
 const SIZE_GUIDE = [
   { size: "Small", length: "26.5", shoulders: "18", chest: "21.5", sleeves: "24.5" },
@@ -35,6 +36,9 @@ export default function ProductDetailClient({ product }) {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [actionMessage, setActionMessage] = useState("");
 
+  const router = useRouter();
+  const { addItem } = useCart();
+
   useEffect(() => {
     setSelectedImageIdx(safeInitialIdx);
   }, [safeInitialIdx, product.slug]);
@@ -42,15 +46,26 @@ export default function ProductDetailClient({ product }) {
   const activeImage = product.images[selectedImageIdx] || product.images[0];
 
   const handleAddToCart = () => {
+    addItem({
+      slug: product.slug,
+      name: product.name,
+      colorName: product.colorName,
+      size: selectedSize,
+      priceNum: product.priceNum,
+      price: product.price,
+      image: product.images[0]?.src || "",
+      quantity,
+    });
     setActionMessage(
       `Added ${quantity} × ${product.name} (${product.colorName}, Size ${selectedSize}) to cart.`
     );
   };
 
   const handleBuyNow = () => {
-    const total = (product.priceNum * quantity).toLocaleString();
-    setActionMessage(
-      `Order summary ready: ${quantity} × ${product.name} (${product.colorName}, Size ${selectedSize}) — Total Rs. ${total}`
+    router.push(
+      `/checkout?jacket=${encodeURIComponent(product.slug)}&size=${encodeURIComponent(
+        selectedSize
+      )}&qty=${quantity}`
     );
   };
 
@@ -360,9 +375,8 @@ export default function ProductDetailClient({ product }) {
               </dl>
 
               {/* Shipping & Guarantees */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 {[
-                  "Free Nationwide Delivery",
                   "Cash on Delivery",
                   "7-Day Easy Exchange",
                 ].map((perk) => (

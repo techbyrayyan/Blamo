@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 const spotlightJackets = [
   {
     id: 1,
+    slug: "oxblood-leather-jacket",
     title: "OXBLOOD - FAUX LEATHER JACKET",
     price: "Rs. 6,000",
     originalPrice: "Rs. 8,250",
@@ -14,6 +15,7 @@ const spotlightJackets = [
   },
   {
     id: 2,
+    slug: "noir-leather-jacket",
     title: "NOIR MATT - FAUX LEATHER JACKET",
     price: "Rs. 6,000",
     originalPrice: "Rs. 8,250",
@@ -21,6 +23,7 @@ const spotlightJackets = [
   },
   {
     id: 3,
+    slug: "bruno-leather-jacket",
     title: "BRUNO MATT - FAUX LEATHER JACKET",
     price: "Rs. 6,000",
     originalPrice: "Rs. 8,250",
@@ -28,6 +31,7 @@ const spotlightJackets = [
   },
   {
     id: 4,
+    slug: "ivory-leather-jacket",
     title: "IVORY - FAUX LEATHER JACKET",
     price: "Rs. 6,000",
     originalPrice: "Rs. 8,250",
@@ -64,7 +68,11 @@ function SpotlightCard({ item }) {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
     >
-      <div className="relative w-full h-full block overflow-hidden bg-white">
+      <Link
+        href={`/product/${item.slug}`}
+        aria-label={`Shop ${item.title}`}
+        className="relative w-full h-full block overflow-hidden bg-white"
+      >
         <Image
           src={item.image}
           alt={item.title}
@@ -100,7 +108,7 @@ function SpotlightCard({ item }) {
             SHOP
           </span>
         </div>
-      </div>
+      </Link>
     </div>
   );
 }

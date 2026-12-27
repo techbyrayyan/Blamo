@@ -2,6 +2,7 @@ import { Geist, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import PageTransition from "@/components/PageTransition";
+import { CartProvider } from "@/context/CartContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,9 +27,11 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${bodoniModa.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#111111]">
-        <PageTransition />
-        <Navbar />
-        <main className="flex-1 pt-[72px]">{children}</main>
+        <CartProvider>
+          <PageTransition />
+          <Navbar />
+          <main className="flex-1 pt-[72px]">{children}</main>
+        </CartProvider>
       </body>
     </html>
   );
