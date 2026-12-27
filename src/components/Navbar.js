@@ -56,7 +56,7 @@ export default function Navbar() {
                 <Link
                   key={href}
                   href={href}
-                  className={`text-sm font-semibold tracking-wider uppercase transition-all duration-300 relative group ${
+                  className={`text-xs sm:text-sm font-semibold tracking-wider uppercase whitespace-nowrap transition-all duration-300 relative group ${
                     isActive
                       ? "text-[#781e2d]"
                       : "text-[#781e2d]/70 hover:text-[#781e2d]"
