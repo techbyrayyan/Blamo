@@ -81,7 +81,7 @@ export default function ContactUsForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6"
+      className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm space-y-5 sm:space-y-6"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {/* Full Name */}
@@ -100,7 +100,7 @@ export default function ContactUsForm() {
             value={form.fullName}
             onChange={handleChange}
             placeholder="e.g. Ali Raza"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -120,7 +120,7 @@ export default function ContactUsForm() {
             value={form.email}
             onChange={handleChange}
             placeholder="e.g. ali@example.com"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -140,7 +140,7 @@ export default function ContactUsForm() {
             value={form.phone}
             onChange={handleChange}
             placeholder="e.g. 0300 1234567"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -157,7 +157,7 @@ export default function ContactUsForm() {
             name="inquiryType"
             value={form.inquiryType}
             onChange={handleChange}
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
           >
             <option value="Complaint">Complaint</option>
             <option value="Order Issue / Tracking">Order Issue / Tracking</option>
@@ -203,7 +203,7 @@ export default function ContactUsForm() {
           value={form.message}
           onChange={handleChange}
           placeholder="Describe your complaint, exchange request, or question..."
-          className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors resize-y"
+          className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors resize-y"
         />
       </div>
 

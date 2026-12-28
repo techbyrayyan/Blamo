@@ -140,12 +140,12 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6"
+      className="bg-white border border-neutral-200 rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm space-y-5 sm:space-y-6"
     >
       {/* Order / Jacket Selection */}
-      <div className="p-4 sm:p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-4">
-        <div className="flex items-center justify-between gap-4 pb-3 border-b border-neutral-200">
-          <div className="flex items-center gap-3.5">
+      <div className="p-3.5 sm:p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-4">
+        <div className="flex flex-wrap items-start sm:items-center justify-between gap-3 pb-3 border-b border-neutral-200">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
             <div className="relative w-14 h-16 shrink-0 rounded-lg border border-neutral-200 bg-white overflow-hidden">
               <Image
                 src={selectedProduct.images[0]?.src || "/jackets/oxblood 2-nobg.png"}
@@ -192,7 +192,7 @@ export default function ContactForm() {
               required
               value={form.jacketName}
               onChange={handleChange}
-              className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
+              className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
             >
               {jacketProducts.map((p) => (
                 <option key={p.slug} value={p.name}>
@@ -216,7 +216,7 @@ export default function ContactForm() {
               required
               value={form.size}
               onChange={handleChange}
-              className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
+              className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
             >
               {SIZES.map((s) => (
                 <option key={s} value={s}>
@@ -243,7 +243,7 @@ export default function ContactForm() {
               required
               value={form.quantity}
               onChange={handleChange}
-              className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
+              className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg bg-white focus:outline-none focus:border-[#781e2d] transition-colors"
             />
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function ContactForm() {
             value={form.fullName}
             onChange={handleChange}
             placeholder="e.g. Ali Raza"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -287,7 +287,7 @@ export default function ContactForm() {
             value={form.email}
             onChange={handleChange}
             placeholder="e.g. ali@example.com"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -307,7 +307,7 @@ export default function ContactForm() {
             value={form.phone}
             onChange={handleChange}
             placeholder="e.g. 0300 1234567"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
 
@@ -326,7 +326,7 @@ export default function ContactForm() {
             value={form.city}
             onChange={handleChange}
             placeholder="e.g. Lahore, Karachi, Islamabad"
-            className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
+            className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors"
           />
         </div>
       </div>
@@ -367,7 +367,7 @@ export default function ContactForm() {
           value={form.message}
           onChange={handleChange}
           placeholder="Write any delivery instructions, sizing notes, or questions..."
-          className="w-full px-4 py-3 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors resize-y"
+          className="w-full px-3.5 sm:px-4 py-3 text-base sm:text-sm border border-neutral-300 rounded-lg focus:outline-none focus:border-[#781e2d] transition-colors resize-y"
         />
       </div>
 

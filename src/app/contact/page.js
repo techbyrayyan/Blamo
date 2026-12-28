@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#111111] py-14 sm:py-20 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto space-y-8">
-        <div className="text-center space-y-3">
-          <p className="text-[11px] tracking-[0.35em] uppercase text-[#888888] font-medium">
+    <div className="min-h-screen bg-[#fafafa] text-[#111111] py-8 sm:py-14 lg:py-20 px-4 sm:px-6">
+      <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8">
+        <div className="text-center space-y-2.5 sm:space-y-3">
+          <p className="text-[10px] sm:text-[11px] tracking-[0.35em] uppercase text-[#888888] font-medium">
             Customer Support & Complaints
           </p>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold text-[#781e2d] tracking-tight uppercase">
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#781e2d] tracking-tight uppercase">
             Contact Us
           </h1>
           <p className="text-sm text-[#666666] max-w-xl mx-auto leading-relaxed">

@@ -130,8 +130,8 @@ function CatalogCard({ product, index }) {
           src={product.image}
           alt={product.title}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          sizes="(max-width: 768px) 50vw, 25vw"
+          className="object-contain p-2 sm:p-3 transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
 
         {/* Hover Dim & Quick-Action Overlay */}
@@ -163,10 +163,10 @@ export default function CatalogGrid() {
   return (
     <section
       id="catalog"
-      className="relative w-full bg-[#f9f9f9] py-14 sm:py-20 border-t border-neutral-200"
+      className="relative w-full bg-[#f9f9f9] py-10 sm:py-16 lg:py-20 border-t border-neutral-200"
     >
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {catalogProducts.map((product, index) => (
             <CatalogCard key={product.id} product={product} index={index} />
           ))}

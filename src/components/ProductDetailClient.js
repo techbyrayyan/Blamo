@@ -70,12 +70,12 @@ export default function ProductDetailClient({ product }) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white text-[#111111] py-6 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-500 mb-8"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-neutral-500 mb-6 sm:mb-8"
         >
           <Link href="/" className="hover:text-[#111111] transition-colors">
             Home
@@ -110,7 +110,7 @@ export default function ProductDetailClient({ product }) {
             </div>
 
             {/* 4-Image Thumbnail Strip */}
-            <div className="grid grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-4 gap-2 sm:gap-4">
               {product.images.map((img, idx) => {
                 const isActive = idx === selectedImageIdx;
                 return (
@@ -119,7 +119,7 @@ export default function ProductDetailClient({ product }) {
                     type="button"
                     onClick={() => setSelectedImageIdx(idx)}
                     aria-label={`View ${img.label}`}
-                    className={`group relative aspect-square rounded-xl border bg-white overflow-hidden transition-all duration-200 cursor-pointer ${
+                    className={`group relative aspect-square rounded-lg sm:rounded-xl border bg-white overflow-hidden transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "border-[#111111] ring-2 ring-[#111111]/15 shadow-sm"
                         : "border-neutral-200 hover:border-neutral-400 opacity-80 hover:opacity-100"
@@ -130,9 +130,9 @@ export default function ProductDetailClient({ product }) {
                       alt={`${product.name} ${img.label}`}
                       fill
                       sizes="(max-width: 640px) 25vw, 180px"
-                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                      className="object-contain p-1.5 sm:p-2 transition-transform duration-300 group-hover:scale-105"
                     />
-                    <span className="absolute bottom-1.5 inset-x-1.5 text-center text-[9px] font-medium tracking-wider uppercase text-neutral-600 bg-white/90 rounded py-0.5 truncate">
+                    <span className="hidden sm:block absolute bottom-1.5 inset-x-1.5 text-center text-[9px] font-medium tracking-wider uppercase text-neutral-600 bg-white/90 rounded py-0.5 truncate">
                       {img.label}
                     </span>
                   </button>
@@ -161,7 +161,7 @@ export default function ProductDetailClient({ product }) {
 
             {/* Title & Price */}
             <div>
-              <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-[0.02em] text-[#781e2d] uppercase leading-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[0.02em] text-[#781e2d] uppercase leading-tight">
                 {product.name}
               </h1>
               <p className="mt-1.5 text-sm text-neutral-500 font-medium">
@@ -255,8 +255,8 @@ export default function ProductDetailClient({ product }) {
                     </p>
                   </div>
 
-                  <div className="overflow-hidden rounded-lg border border-[#2B050A]/20 bg-white">
-                    <table className="w-full text-xs text-center">
+                  <div className="overflow-x-auto rounded-lg border border-[#2B050A]/20 bg-white">
+                    <table className="w-full min-w-[320px] text-xs text-center">
                       <thead>
                         <tr className="bg-[#4E1018] text-white">
                           <th className="py-2.5 px-2 font-semibold">Size</th>
